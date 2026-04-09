@@ -16,7 +16,7 @@ const projects = [
     category: "COMMERCIAL",
     image: "/covers/resistants.jpg",
     videoUrl: "https://iframe.mediadelivery.net/embed/630457/b7a6fa50-f0ec-4bcb-9d86-b81e3ebe8ccc?autoplay=true&loop=false&muted=false&preload=true&responsive=true",
-    description: <>Produzione Slow Food // Les Résistants è un progetto nato da un gruppo di amici che vogliono creare un collegamento diretto e trasparente tra piccoli produttori “resistenti” e chi mangia. Nei loro ristoranti di Parigi il menu cambia ogni giorno in base agli arrivi e il 100% degli ingredienti — dal burro al sale — proviene da questi produttori, selezionati secondo una carta etica che tutela gusto, benessere animale, agricoltura contadina/biologica, prezzi giusti, biodiversità e lotta allo spreco (anche lavorando l’animale intero e riutilizzando gli scarti). // <a href="https://lesresistants.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-white transition-colors">lesresistants.fr</a></>,
+    description: <>Produzione Slow Food // Les Résistants è un progetto nato da un gruppo di amici che vuole creare un collegamento diretto e trasparente tra piccoli produttori “resistenti” e chi mangia. Nei loro ristoranti di Parigi il menu cambia ogni giorno in base agli arrivi e il 100% degli ingredienti — dal burro al sale — proviene da questi produttori, selezionati secondo una carta etica che tutela gusto, benessere animale, agricoltura contadina/biologica, prezzi giusti, biodiversità e lotta allo spreco (anche lavorando l’animale intero e riutilizzando gli scarti). // <a href="https://lesresistants.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-white transition-colors">lesresistants.fr</a></>,
   },
   {
     id: "003",
@@ -236,15 +236,18 @@ const App = () => {
 
       {/* Lightbox Video Bunny.net */}
       {activeVideo && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 backdrop-blur-xl animate-in fade-in duration-300" onClick={closeModal}>
+        <div className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl overflow-y-auto animate-in fade-in duration-300" onClick={closeModal}>
+          
+          {/* Pulsante Chiusura Fisso */}
           <button 
-            className="absolute top-6 right-6 md:top-10 md:right-10 text-neutral-500 hover:text-white transition-colors"
+            className="fixed top-6 right-6 md:top-10 md:right-10 text-neutral-500 hover:text-white transition-colors z-[70] bg-black/40 p-2 rounded-full md:bg-transparent md:p-0 backdrop-blur-md md:backdrop-blur-none"
             onClick={closeModal}
           >
             <X size={40} strokeWidth={1} />
           </button>
           
-          <div className="w-full max-w-7xl px-4 md:px-12" onClick={(e) => e.stopPropagation()}>
+          {/* Contenitore con margini per scorrimento naturale */}
+          <div className="w-full max-w-7xl mx-auto px-4 md:px-12 py-20 md:py-24 relative" onClick={(e) => e.stopPropagation()}>
             <div className="aspect-video bg-neutral-900 relative shadow-2xl overflow-hidden group border border-white/5">
               <iframe 
                 src={activeVideo.videoUrl} 
@@ -255,7 +258,7 @@ const App = () => {
               ></iframe>
             </div>
             
-            {/* Blocco Metadati e Descrizione (Nuovo) */}
+            {/* Blocco Metadati e Descrizione */}
             <div className="mt-6 md:mt-10 flex flex-col md:flex-row gap-6 md:gap-16 items-start justify-between animate-in slide-in-from-bottom-4 duration-500 delay-200">
               <div className="w-full md:w-1/3">
                 <h3 className="text-2xl md:text-4xl font-black uppercase tracking-tighter text-white leading-none mb-3">{activeVideo.title}</h3>
